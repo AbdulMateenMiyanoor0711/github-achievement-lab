@@ -38,14 +38,14 @@ function printHelp() {
     '',
     'Usage:',
     '  node src/cli.js validate <package-json>',
-    '  node src/cli.js summarize <directory>',
+    '  node src/cli.js summarize <directory> [--json]',
     '  node src/cli.js --help',
     ''
   ].join('\n'));
 }
 
 function main(args) {
-  const [command, target] = args;
+  const [command, target, outputFormat] = args;
   if (!command || command === '--help' || command === '-h') {
     printHelp();
     return 0;
