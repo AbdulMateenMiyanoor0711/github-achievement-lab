@@ -70,6 +70,14 @@ function main(args) {
     }
     try {
       const result = summarizeDirectory(target);
+      if (outputFormat === '--json') {
+        process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+        return 0;
+      }
+      if (outputFormat) {
+        process.stderr.write(`Unknown output option: ${outputFormat}\n`);
+        return 2;
+      }
       process.stdout.write(`${result.directory}\n`);
       process.stdout.write(`Files: ${result.fileCount} | Directories: ${result.directoryCount}\n`);
       result.files.forEach((file) => process.stdout.write(`  - ${file}\n`));
