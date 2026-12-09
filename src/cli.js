@@ -38,14 +38,14 @@ function printHelp() {
     '',
     'Usage:',
     '  node src/cli.js validate <package-json>',
-    '  node src/cli.js summarize <directory>',
+    '  node src/cli.js summarize <directory> [--json]',
     '  node src/cli.js --help',
     ''
   ].join('\n'));
 }
 
 function main(args) {
-  const [command, target] = args;
+  const [command, target, outputFormat] = args;
   if (!command || command === '--help' || command === '-h') {
     printHelp();
     return 0;
@@ -70,6 +70,14 @@ function main(args) {
     }
     try {
       const result = summarizeDirectory(target);
+      if (outputFormat === '--json') {
+        process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+        return 0;
+      }
+      if (outputFormat) {
+        process.stderr.write(`Unknown output option: ${outputFormat}\n`);
+        return 2;
+      }
       process.stdout.write(`${result.directory}\n`);
       process.stdout.write(`Files: ${result.fileCount} | Directories: ${result.directoryCount}\n`);
       result.files.forEach((file) => process.stdout.write(`  - ${file}\n`));

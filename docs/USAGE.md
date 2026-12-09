@@ -28,6 +28,14 @@ Run:
 node src/cli.js summarize .
 ```
 
+For automation, append `--json` to print the summary as structured JSON:
+
+```bash
+node src/cli.js summarize . --json
+```
+
+The JSON includes the resolved directory, top-level file and directory counts, and sorted file and directory name arrays.
+
 The summary prints the resolved directory path, the number of files and subdirectories at the top level, and a sorted list of files. It is intentionally a shallow overview rather than a recursive inventory.
 
 ## 3. Run the test suite
